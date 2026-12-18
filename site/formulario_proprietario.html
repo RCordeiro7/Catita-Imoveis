@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Autodeclaração Fiscal – Catita Imóveis</title>
+  <style>
+    :root {
+      --navy: #0F1E36; --navy-light: #162A4A; --gold: #C9A24B; --gold-light: #E0BE6F;
+      --bg: #F4F6F9; --card: #FFFFFF; --text: #1F2937; --muted: #6B7280; --border: #D1D5DB;
+      --danger: #B91C1C; --radius: 10px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding: 20px 12px; }
+    .container { max-width: 720px; margin: 0 auto; background: var(--card); border-radius: var(--radius); box-shadow: 0 8px 24px rgba(15,30,54,.08); overflow: hidden; }
+    .header { background: var(--navy); color: #fff; padding: 24px; text-align: center; border-bottom: 4px solid var(--gold); }
+    .header h1 { font-size: 1.45rem; margin-bottom: 4px; }
+    .header p { font-size: .9rem; color: #D1D5DB; }
+    .content { padding: 24px; }
+    .hidden { display: none !important; }
+    .step-title { font-size: 1.05rem; color: var(--navy); border-left: 4px solid var(--gold); padding-left: 10px; margin: 22px 0 12px; font-weight: 700; }
+    .step-title:first-of-type { margin-top: 0; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .full { grid-column: 1 / -1; }
+    label { display: block; font-size: .88rem; font-weight: 600; margin-bottom: 5px; color: var(--navy-light); }
+    input[type="text"], input[type="email"], input[type="tel"] { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: .95rem; }
+    input:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+    input.invalido { border-color: var(--danger); }
+    .erro-campo { color: var(--danger); font-size: .8rem; margin-top: 4px; min-height: 0; }
+    .option-card { display: flex; align-items: flex-start; gap: 10px; border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 10px; cursor: pointer; font-weight: 400; }
+    .option-card:hover { border-color: var(--gold); background: #FCF9F2; }
+    .option-card strong { display: block; color: var(--navy); font-size: .95rem; }
+    .option-card span { font-size: .84rem; color: var(--muted); }
+    .alert-box { background: #FCF9F2; border: 1px solid var(--gold-light); border-radius: 8px; padding: 12px; font-size: .88rem; color: var(--navy); margin-top: 10px; }
+    .checkbox-inline { display: flex; align-items: flex-start; gap: 10px; font-size: .88rem; margin-top: 14px; cursor: pointer; font-weight: 400; }
+    .lgpd { font-size: .8rem; color: var(--muted); margin-top: 14px; }
+    .btn { display: block; width: 100%; background: var(--navy); color: #fff; border: none; padding: 14px; font-size: 1rem; font-weight: 700; border-radius: 8px; cursor: pointer; margin-top: 20px; }
+    .btn:hover { background: var(--navy-light); }
+    .btn:disabled { opacity: .6; cursor: wait; }
+    .msg-erro { background: #FEF2F2; border: 1px solid #FCA5A5; color: var(--danger); border-radius: 8px; padding: 10px 12px; font-size: .88rem; margin-top: 14px; }
+    .success-box { text-align: center; padding: 28px 14px; }
+    .success-box h2 { color: var(--navy); margin-bottom: 8px; }
+    .footer { text-align: center; font-size: .8rem; color: var(--muted); padding: 14px; background: #F9FAFB; border-top: 1px solid #E5E7EB; }
+    .isca { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Autodeclaração Fiscal – Reforma Tributária</h1>
+      <p>Catita Imóveis • CRECI 3001-J</p>
+    </div>
+
+    <div class="content">
+      <form id="formProprietario" novalidate>
+        <div class="step-title">1. Identificação do Proprietário</div>
+        <div class="grid">
+          <div class="full">
+            <label for="nome">Nome Completo ou Razão Social *</label>
+            <input type="text" id="nome" maxlength="150" autocomplete="name" placeholder="Digite seu nome ou empresa">
+            <div class="erro-campo" id="erro-nome"></div>
+          </div>
+          <div>
+            <label for="documento">CPF ou CNPJ *</label>
+            <input type="text" id="documento" maxlength="20" inputmode="text" placeholder="000.000.000-00">
+            <div class="erro-campo" id="erro-documento"></div>
+          </div>
+          <div>
+            <label for="whatsapp">WhatsApp *</label>
+            <input type="tel" id="whatsapp" maxlength="20" autocomplete="tel" placeholder="(11) 90000-0000">
+            <div class="erro-campo" id="erro-whatsapp"></div>
+          </div>
+          <div>
+            <label for="email">E-mail *</label>
+            <input type="email" id="email" maxlength="150" autocomplete="email" placeholder="seuemail@exemplo.com">
+            <div class="erro-campo" id="erro-email"></div>
+          </div>
+          <div>
+            <label for="imovel">Código do Contrato *</label>
+            <input type="text" id="imovel" maxlength="100" placeholder="Ex: Contrato 1024">
+            <div class="erro-campo" id="erro-imovel"></div>
+          </div>
+        </div>
+
+        <!-- Campo isca anti-robô: deve ficar vazio -->
+        <div class="isca" aria-hidden="true">
+          <label for="website">Não preencha</label>
+          <input type="text" id="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="step-title">2. Enquadramento Fiscal (IVA Dual: CBS e IBS)</div>
+        <label class="option-card">
+          <input type="radio" name="perfil" value="1">
+          <div>
+            <strong>1 - PF não contribuinte</strong>
+            <span>Até 3 imóveis alugados e receita anual abaixo dos limites legais da LC nº 214/2025.</span>
+          </div>
+        </label>
+        <label class="option-card">
+          <input type="radio" name="perfil" value="2">
+          <div>
+            <strong>2 - PF contribuinte</strong>
+            <span>Enquadrado nos critérios da LC nº 214/2025; informe o cadastro PFAE (sem abrir empresa).</span>
+          </div>
+        </label>
+        <label class="option-card">
+          <input type="radio" name="perfil" value="3">
+          <div>
+            <strong>3 - PJ e Holding imobiliário</strong>
+            <span>Empresa ou holding patrimonial proprietária/locadora.</span>
+          </div>
+        </label>
+        <div class="erro-campo" id="erro-perfil"></div>
+
+        <div id="blocoPfae" class="hidden alert-box">
+          <label for="pfae">Número do CNPJ da Pessoa Física (PFAE)</label>
+          <input type="text" id="pfae" maxlength="20" placeholder="00.000.000/0001-00 (se já possuir)">
+          <div class="erro-campo" id="erro-pfae"></div>
+          <label class="checkbox-inline" style="margin-top:8px;">
+            <input type="checkbox" id="pfaePendente">
+            <span>Ainda não possuo / em andamento na Receita Federal.</span>
+          </label>
+        </div>
+
+        <label class="checkbox-inline">
+          <input type="checkbox" id="aceite">
+          <span>Declaro que as informações acima são verdadeiras e estou ciente de que serão enviadas para análise da Catita Imóveis.</span>
+        </label>
+        <div class="erro-campo" id="erro-aceite"></div>
+
+        <p class="lgpd">Seus dados serão usados apenas para o enquadramento fiscal da locação, conforme a LGPD (Lei nº 13.709/2018), e ficam restritos à equipe da Catita Imóveis.</p>
+
+        <div id="msgErro" class="msg-erro hidden" role="alert"></div>
+        <button type="submit" class="btn" id="btnEnviar">Enviar Autodeclaração</button>
+      </form>
+
+      <div id="telaSucesso" class="hidden success-box">
+        <h2>Autodeclaração Enviada com Sucesso!</h2>
+        <p id="resumoEnvio"></p>
+      </div>
+    </div>
+
+    <div class="footer">Catita Imóveis • CRECI 3001-J • www.catita.com.br</div>
+  </div>
+
+  <script>
+    // >>> CONFIGURAÇÃO: cole aqui a URL do App da Web (termina em /exec). Veja o README.md.
+    var URL_PLANILHA = 'COLE_AQUI_A_URL_DO_APPS_SCRIPT';
+
+    function $(id) { return document.getElementById(id); }
+    function soAlfanum(v) { return String(v).replace(/[^0-9A-Za-z]/g, '').toUpperCase(); }
+
+    // CPF: 11 dígitos com dígitos verificadores
+    function cpfValido(cpf) {
+      if (!/^\d{11}$/.test(cpf) || /^(\d)\1{10}$/.test(cpf)) return false;
+      for (var t = 9; t < 11; t++) {
+        var soma = 0;
+        for (var i = 0; i < t; i++) soma += Number(cpf[i]) * (t + 1 - i);
+        var dv = (soma * 10) % 11 % 10;
+        if (dv !== Number(cpf[t])) return false;
+      }
+      return true;
+    }
+
+    // CNPJ: 14 caracteres (aceita o CNPJ alfanumérico vigente desde julho/2026)
+    function cnpjValido(cnpj) {
+      if (!/^[0-9A-Z]{12}\d{2}$/.test(cnpj) || /^(.)\1{13}$/.test(cnpj)) return false;
+      var pesos = [[5,4,3,2,9,8,7,6,5,4,3,2], [6,5,4,3,2,9,8,7,6,5,4,3,2]];
+      for (var n = 0; n < 2; n++) {
+        var soma = 0;
+        for (var i = 0; i < pesos[n].length; i++) soma += (cnpj.charCodeAt(i) - 48) * pesos[n][i];
+        var resto = soma % 11;
+        var dv = resto < 2 ? 0 : 11 - resto;
+        if (dv !== Number(cnpj[12 + n])) return false;
+      }
+      return true;
+    }
+
+    function documentoValido(valor) {
+      var d = soAlfanum(valor);
+      return d.length === 11 ? cpfValido(d) : d.length === 14 ? cnpjValido(d) : false;
+    }
+
+    function whatsappValido(valor) {
+      var d = String(valor).replace(/\D/g, '');
+      if (d.length >= 12 && d.indexOf('55') === 0) d = d.slice(2);
+      return d.length === 10 || d.length === 11;
+    }
+
+    function marcarErro(campo, msg) {
+      var el = $(campo);
+      var erro = $('erro-' + campo);
+      if (el && el.classList) el.classList.toggle('invalido', !!msg);
+      if (erro) erro.textContent = msg || '';
+      return !msg;
+    }
+
+    // Pré-preenche a partir do link enviado por e-mail (?contrato=...&nome=...)
+    (function preencherPelaUrl() {
+      var p = new URLSearchParams(window.location.search);
+      if (p.get('contrato')) $('imovel').value = p.get('contrato').slice(0, 100);
+      if (p.get('nome')) $('nome').value = p.get('nome').slice(0, 150);
+    })();
+
+    document.querySelectorAll('input[name="perfil"]').forEach(function (radio) {
+      radio.addEventListener('change', function () {
+        $('blocoPfae').classList.toggle('hidden', this.value !== '2');
+        $('erro-perfil').textContent = '';
+      });
+    });
+
+    function validar() {
+      var perfil = document.querySelector('input[name="perfil"]:checked');
+      var ok = true;
+      ok = marcarErro('nome', $('nome').value.trim().length < 3 ? 'Informe o nome completo.' : '') && ok;
+      ok = marcarErro('documento', documentoValido($('documento').value) ? '' : 'CPF ou CNPJ inválido.') && ok;
+      ok = marcarErro('whatsapp', whatsappValido($('whatsapp').value) ? '' : 'Informe DDD + número.') && ok;
+      ok = marcarErro('email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('email').value.trim()) ? '' : 'E-mail inválido.') && ok;
+      ok = marcarErro('imovel', $('imovel').value.trim() ? '' : 'Informe o código do contrato.') && ok;
+      $('erro-perfil').textContent = perfil ? '' : 'Selecione o seu enquadramento.';
+      ok = !!perfil && ok;
+
+      var pfaeMsg = '';
+      if (perfil && perfil.value === '2' && !$('pfaePendente').checked) {
+        var pf = $('pfae').value.trim();
+        if (!pf) pfaeMsg = 'Informe o CNPJ da PFAE ou marque "em andamento".';
+        else if (!cnpjValido(soAlfanum(pf))) pfaeMsg = 'CNPJ da PFAE inválido.';
+      }
+      ok = marcarErro('pfae', pfaeMsg) && ok;
+
+      $('erro-aceite').textContent = $('aceite').checked ? '' : 'É necessário aceitar a declaração.';
+      return ok && $('aceite').checked;
+    }
+
+    $('formProprietario').addEventListener('submit', function (event) {
+      event.preventDefault();
+      var msg = $('msgErro');
+      msg.classList.add('hidden');
+
+      if (!validar()) return;
+      if (!/^https:\/\/script\.google\.com\//.test(URL_PLANILHA)) {
+        msg.textContent = 'Formulário ainda não configurado. Avise a Catita Imóveis.';
+        msg.classList.remove('hidden');
+        return;
+      }
+
+      var perfil = document.querySelector('input[name="perfil"]:checked').value;
+      var nome = $('nome').value.trim();
+      var payload = {
+        perfil: perfil,
+        nome: nome,
+        documento: $('documento').value.trim(),
+        whatsapp: $('whatsapp').value.trim(),
+        email: $('email').value.trim(),
+        contrato: $('imovel').value.trim(),
+        pfae: perfil === '2' ? $('pfae').value.trim() : '',
+        pfaePendente: perfil === '2' && $('pfaePendente').checked,
+        website: $('website').value
+      };
+
+      var btn = $('btnEnviar');
+      btn.disabled = true;
+      btn.textContent = 'Enviando...';
+
+      // text/plain evita a requisição prévia (preflight) que o Apps Script não aceita
+      fetch(URL_PLANILHA, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      })
+        .then(function (res) { return res.json(); })
+        .then(function (dados) {
+          if (!dados.ok) throw new Error(dados.erro || 'Falha no envio');
+          $('formProprietario').classList.add('hidden');
+          $('telaSucesso').classList.remove('hidden');
+          var resumo = $('resumoEnvio');
+          resumo.textContent = '';
+          resumo.append('Obrigado, ');
+          var forte = document.createElement('strong');
+          forte.textContent = nome;
+          resumo.append(forte, '. Sua autodeclaração foi registrada em ' + (dados.dataHora || new Date().toLocaleString('pt-BR')) + '.');
+        })
+        .catch(function () {
+          msg.textContent = 'Não foi possível enviar agora. Verifique sua conexão e tente novamente em instantes.';
+          msg.classList.remove('hidden');
+          btn.disabled = false;
+          btn.textContent = 'Enviar Autodeclaração';
+        });
+    });
+  </script>
+</body>
+</html>

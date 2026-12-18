@@ -1,0 +1,129 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comunicado e Autodeclaração Fiscal – Catita Imóveis</title>
+  <style>
+    @media only screen and (max-width: 600px) {
+      .email-wrapper { padding: 12px 6px !important; }
+      .email-body { padding: 24px 18px !important; }
+      .cta-button { display: block !important; width: 100% !important; text-align: center !important; }
+    }
+  </style>
+</head>
+<body style="margin:0; padding:0; background-color:#F4F6F9; font-family:Arial, Helvetica, sans-serif; color:#1F2937;">
+  <!-- Texto de pré-visualização na caixa de entrada -->
+  <div style="display:none; max-height:0; overflow:hidden; opacity:0; color:#F4F6F9;">
+    Preencha sua autodeclaração de enquadramento fiscal (Reforma Tributária) – leva 2 minutos.
+  </div>
+
+  <!--
+    E-MAIL SEM JAVASCRIPT: Gmail, Outlook e afins removem scripts, então a personalização é feita
+    pela sua ferramenta de disparo (mala direta), que troca os campos abaixo para cada proprietário:
+      {{nome}}                          -> nome do proprietário
+      {{link_formulario_proprietario}}  -> link completo do formulário, já com o contrato. Exemplo:
+        https://rcordeiro7.github.io/Catita-Imoveis/site/formulario_proprietario.html?contrato=1024
+    Se a ferramenta não trocar o campo, o botão fica sem link: teste sempre enviando para você mesmo.
+  -->
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" class="email-wrapper" style="background-color:#F4F6F9; padding:24px 12px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:600px; background-color:#FFFFFF; border-radius:10px; overflow:hidden;">
+
+          <tr>
+            <td align="center" style="background-color:#0F1E36; padding:28px 24px; border-bottom:4px solid #C9A24B;">
+              <h1 style="margin:0; color:#FFFFFF; font-size:22px; letter-spacing:0.3px;">Catita Imóveis</h1>
+              <p style="margin:6px 0 0; color:#E0BE6F; font-size:12px; font-weight:bold; text-transform:uppercase; letter-spacing:1px;">
+                CRECI 3001-J • Reforma Tributária (LC nº 214/2025)
+              </p>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="email-body" style="padding:32px 28px;">
+              <h2 style="margin:0 0 16px; color:#0F1E36; font-size:20px; line-height:1.3;">
+                Comunicado Oficial e Autodeclaração de Enquadramento Fiscal
+              </h2>
+
+              <p style="margin:0 0 14px; font-size:15px; line-height:1.6;">
+                Olá, <strong>{{nome}}</strong>,
+              </p>
+
+              <p style="margin:0 0 16px; font-size:15px; line-height:1.6;">
+                Com a entrada em vigor das regras operacionais da Reforma Tributária a partir de <strong>1º de janeiro de 2027</strong>, a <strong>Catita Imóveis</strong> está atualizando o cadastro de enquadramento fiscal dos proprietários.
+              </p>
+
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; margin:0 0 20px;">
+                <tr>
+                  <td style="padding:16px 18px; font-size:14px; line-height:1.6; color:#1F2937;">
+                    <strong style="color:#0F1E36; font-size:15px;">O que compõe o IVA Dual e quem recebe cada tributo?</strong><br>
+                    A Reforma Tributária substitui gradualmente os tributos atuais sobre o consumo por dois impostos (<strong>IVA Dual</strong>):
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:0 18px 14px; font-size:13.5px; line-height:1.6;">
+                    <div style="background-color:#FFFFFF; border-left:4px solid #0F1E36; padding:10px 12px; margin-bottom:10px;">
+                      <strong style="color:#0F1E36;">1. CBS — Contribuição sobre Bens e Serviços</strong><br>
+                      <span style="color:#374151;">Competência: <strong>União (Governo Federal)</strong>.</span><br>
+                      <span style="color:#6B7280;">Substitui <strong>PIS</strong> e <strong>COFINS</strong>.</span>
+                    </div>
+                    <div style="background-color:#FFFFFF; border-left:4px solid #C9A24B; padding:10px 12px;">
+                      <strong style="color:#0F1E36;">2. IBS — Imposto sobre Bens e Serviços</strong><br>
+                      <span style="color:#374151;">Competência: <strong>Estados e Municípios</strong> (gestão compartilhada).</span><br>
+                      <span style="color:#6B7280;">Substitui <strong>ICMS</strong> e <strong>ISS</strong>.</span>
+                    </div>
+                  </td>
+                </tr>
+              </table>
+
+              <p style="margin:0 0 18px; font-size:15px; line-height:1.6;">
+                Pedimos que conclua o preenchimento do formulário individual o mais breve possível, sem acesso às respostas de outros clientes.
+              </p>
+
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#FCF9F2; border-left:4px solid #C9A24B; margin:0 0 24px;">
+                <tr>
+                  <td style="padding:14px 16px; font-size:14px; line-height:1.6; color:#0F1E36;">
+                    <strong>O que você vai informar:</strong><br>
+                    • Seus dados de identificação e contrato.<br>
+                    • Seu perfil: <strong>1 - PF não contribuinte</strong>, <strong>2 - PF contribuinte</strong> (com campo para CNPJ/PFAE, sem abrir empresa) ou <strong>3 - PJ e Holding imobiliário</strong>.
+                  </td>
+                </tr>
+              </table>
+
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                <tr>
+                  <td align="center" style="padding-bottom:16px;">
+                    <a href="{{link_formulario_proprietario}}" target="_blank" rel="noopener noreferrer" class="cta-button" style="display:inline-block; background-color:#0F1E36; color:#FFFFFF; text-decoration:none; font-size:15px; font-weight:bold; padding:14px 28px; border-radius:6px; border:2px solid #C9A24B;">
+                      ABRIR FORMULÁRIO DO PROPRIETÁRIO
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <td align="center" style="padding-bottom:24px; font-size:12px; color:#6B7280; line-height:1.5; word-break:break-all;">
+                    Se o botão não funcionar, copie e cole este endereço no navegador:<br>
+                    <a href="{{link_formulario_proprietario}}" style="color:#0F1E36;">{{link_formulario_proprietario}}</a>
+                  </td>
+                </tr>
+              </table>
+
+              <p style="margin:0; font-size:13px; line-height:1.55; color:#6B7280;">
+                Em caso de dúvida sobre qual enquadramento marcar, consulte seu contador ou fale com a equipe da Catita Imóveis.
+              </p>
+            </td>
+          </tr>
+
+          <tr>
+            <td align="center" style="background-color:#F9FAFB; padding:20px 24px; border-top:1px solid #E5E7EB; font-size:12px; color:#6B7280; line-height:1.5;">
+              <strong>Catita Imóveis</strong> • CRECI 3001-J • www.catita.com.br<br>
+              Comunicado enviado ao proprietário cadastrado na carteira administrada.
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+

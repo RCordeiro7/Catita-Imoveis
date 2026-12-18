@@ -1,0 +1,9 @@
+# Painel interno e dados: nunca vão para o repositório público
+interno/
+*.csv
+painel_interno_catita.html
+
+# Versões originais (substituídas pelas pastas site/, email/ e apps_script/)
+email_dinamico_catita novo.html
+formulario_proprietario novo.html
+/formulario_proprietario.html
