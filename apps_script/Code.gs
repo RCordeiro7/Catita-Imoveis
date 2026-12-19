@@ -99,3 +99,8 @@ function doGet(e) {
   });
   return resposta_({ ok: true, registros: registros });
 }
+
+// Rode UMA vez no editor para criar a aba "Respostas" e liberar as permissões.
+function configurar() {
+  obterAba_();
+}
